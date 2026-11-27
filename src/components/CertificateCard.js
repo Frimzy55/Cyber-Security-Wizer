@@ -10,7 +10,6 @@ function CertificateCard({ certificate }) {
           <FileText className="text-red-400" size={28} />
         </div>
 
-
         <span className="text-xs text-slate-500">
           #{String(certificate.id).padStart(2, "0")}
         </span>
@@ -34,9 +33,6 @@ function CertificateCard({ certificate }) {
         View Certificate
         <ExternalLink size={15} />
       </a>
-
-
-
 
     </div>
   );

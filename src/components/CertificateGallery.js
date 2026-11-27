@@ -9,7 +9,7 @@ const certificates = Array.from({ length: 72 }, (_, index) => {
   return {
     id: number,
     name: `CTF Challenge ${number}`,
-    file: `/certificates/${String(number).padStart(2, "0")}.pdf`,
+    file: `${process.env.PUBLIC_URL}/certificates/${String(number).padStart(2, "0")}.pdf`,
   };
 });
 
@@ -73,14 +73,12 @@ function CertificateGallery() {
         {/* Certificate Grid */}
         {filteredCertificates.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-
             {filteredCertificates.map((certificate) => (
               <CertificateCard
                 key={certificate.id}
                 certificate={certificate}
               />
             ))}
-
           </div>
         ) : (
           <div className="text-center py-16 text-slate-500">
@@ -94,7 +92,3 @@ function CertificateGallery() {
 }
 
 export default CertificateGallery;
-
-
-
-
